@@ -3,8 +3,8 @@
 Projekt biurkowego zegara i wieloekranowego wyświetlacza danych pogodowych zbudowany z Arduino Uno R4 WiFi, wyświetlacza OLED 128 × 64 px i czujnika Adafruit SHT40.
 Powstał jako praktyczny projekt do pozyskania nowych umiejętności w zakresie programowania, obsługi Wi-Fi, biblioteki RTC, protokołu NTP, czujników oraz pobierania i przetwarzania danych JSON.
 
-![Zdjęcie projektu](Images/next2.jpeg)
-![Gif przedstawiający działanie projektu](Images/gif.gif)
+<img src="Images/next2.jpeg" alt="Zdjęcie projektu" width="300">
+<img src="Images/gif.gif" alt="Gif przedstawiający działanie projektu" width="300">
 
 ## Dokładny opis i założenia projektu
 
@@ -29,12 +29,12 @@ Nawet jeśli niektórych elementów kodu nie pisałem sam to czytałem je uważn
 
 | Ekran | Zdjęcie |
 | --- | --- |
-| Godzina, minuta, sekunda oraz liczba sekund, które upłynęły od początku dnia. | ![Ekran zegara](Images/Screen1.jpeg) |
-| Aktualna temperatura i wilgotność pobrana z czujnika Adafruit SHT40. | ![Ekran czujnika SHT40](Images/Screen2.jpeg) |
-| Aktualna temperatura pobrana z API Open-Meteo dla podanej lokalizacji, kod pogody WMO oraz prędkość wiatru. | ![Ekran pogody](Images/Screen3.jpeg) |
-| Statystyki dotyczące deszczu, opadów śniegu, ciśnienia itp. | ![Ekran opadów](Images/Screen4.jpeg) |
-| Godzina wschodu i zachodu słońca dla podanej lokalizacji. | ![Ekran wschodu i zachodu słońca](Images/Screen5.jpeg) |
-| Wykres prognozy temperatury na następne sześć godzin. | ![Ekran prognozy temperatury](Images/Screen6.jpeg) |
+| Godzina, minuta, sekunda oraz liczba sekund, które upłynęły od początku dnia. | <img src="Images/Screen1.jpeg" alt="Ekran zegara" width="300"> |
+| Aktualna temperatura i wilgotność pobrana z czujnika Adafruit SHT40. | <img src="Images/Screen2.jpeg" alt="Ekran czujnika SHT40" width="300"> |
+| Aktualna temperatura pobrana z API Open-Meteo dla podanej lokalizacji, kod pogody WMO oraz prędkość wiatru. | <img src="Images/Screen3.jpeg" alt="Ekran pogody" width="300"> |
+| Statystyki dotyczące deszczu, opadów śniegu, ciśnienia itp. | <img src="Images/Screen4.jpeg" alt="Ekran opadów" width="300"> |
+| Godzina wschodu i zachodu słońca dla podanej lokalizacji. | <img src="Images/Screen5.jpeg" alt="Ekran wschodu i zachodu słońca" width="300"> |
+| Wykres prognozy temperatury na następne sześć godzin. | <img src="Images/Screen6.jpeg" alt="Ekran prognozy temperatury" width="300"> |
 
 Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino`. Przycisk podłączony do pinu 2 przełącza ekrany po każdym naciśnięciu.
 
@@ -94,8 +94,8 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 7. Ustaw adres wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
 8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`.
 9. W `clock.ino` w funkcji isSummerTime ustaw odpowienie wartości tak, aby pasowały do twojej strefy czasowej. Domyślnie jest to dla Polski ustawiony.
-9. W `JSON.ino` ustaw współrzędne lokalizacji w zmiennej `WEATHER_PATH`.
-10. Zmień nazwę miasta na ekranach pogody i wschodu oraz zachodu słońca, jeśli lokalizacja nie jest Warszawą.
+10. W `JSON.ino` ustaw współrzędne lokalizacji w zmiennej `WEATHER_PATH`.
+11. Zmień nazwę miasta na ekranach pogody i wschodu oraz zachodu słońca, jeśli lokalizacja nie jest Warszawą.
 
 ## Uwagi dotyczące urzuchomienia projektu
 - Mój kod korzysta z biblioteki `ArduinoJson` w wersji 6.21.1, która jest kompatybilna z Arduino IDE 2.3.0 i nowszymi.
@@ -118,8 +118,9 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 Dla swojego wyświetlacza OLED zaprojektowałem podstawkę w programie Fusion, która umożliwia montaż wyświetlacza w pozycji pionowej. Model jest dostępny w pliku STL `3D_model`.
 
 Myślę, że większość wyświetlaczy OLED 128 × 64 px będzie pasować do tego modelu. PDF zawierający wymiary wyświetlacza znajduje się w repozytorium pod nazwą `Arduino Display Clock Drawing.pdf`
-![Zdjęcie modelu 3D](Images/next.jpeg)
-![Zdjęcie modelu 3D - ujęcie 2](Images/left.jpeg)
+<img src="Images/next.jpeg" alt="Zdjęcie modelu 3D" width="300">
+<img src="Images/left.jpeg" alt="Zdjęcie modelu 3D - ujęcie 2" width="300">
+
 
 ## Licencja
 **MIT License** dostępna w pliku LICENSE.
