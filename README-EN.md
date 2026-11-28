@@ -4,7 +4,7 @@ A desktop clock and multi-screen weather data display built with an Arduino Uno 
 It was created as a practical project for learning programming, Wi-Fi operation, the RTC library, the NTP protocol, sensors, and retrieving and processing JSON data.
 
 <img src="Images/next2.jpeg" alt="Project photo" width="300">
-<img src="Images/gif.gif" alt="GIF showing the project in action" width="300">
+<img src="Images/gif.GIF" alt="GIF showing the project in action" width="300">
 
 ## Detailed description and project goals
 
