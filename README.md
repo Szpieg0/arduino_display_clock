@@ -7,7 +7,7 @@ Powstał jako praktyczny projekt do pozyskania nowych umiejętności w zakresie 
 
 ## Dokładny opis i założenia projektu
 
-Urządzenie po uruchomieniu łączy się z siecią Wi-Fi, pobiera aktualny czas z serwera NTP i następnie utrzymuje zegar w oparciu o RTC oraz czas liczony przez mikrokontroler. Synchronizacja czasu odbywa się co 30 minut, a w razie problemu połączenia kod ponawia próbę co 70 sekund.
+Urządzenie po uruchomieniu łączy się z siecią Wi-Fi, pobiera aktualny czas z serwera NTP i następnie utrzymuje zegar w oparciu o RTC oraz czas liczony przez mikrokontroler w funkcji millis(). Synchronizacja czasu odbywa się co 30 minut, a w razie problemu połączenia kod ponawia próbę co 7 sekund.
 
 Projekt zawiera również:
 - odczyt temperatury i wilgotności z czujnika Adafruit SHT40,
@@ -26,7 +26,7 @@ Przy zmianach połączenia, niepoprawnym danych lub niedostępności API ekran m
 | Godzina, minuta, sekunda oraz liczba sekund, które upłynęły od początku dnia. | ![Ekran zegara](Images/Screen1.jpeg) |
 | Aktualna temperatura i wilgotność pobrana z czujnika Adafruit SHT40. | ![Ekran czujnika SHT40](Images/Screen2.jpeg) |
 | Aktualna temperatura pobrana z API Open-Meteo dla podanej lokalizacji, kod pogody WMO oraz prędkość wiatru. | ![Ekran pogody](Images/Screen3.jpeg) |
-| Statystyki dotyczące deszczu, opadów śniegu i ciśnienia. | ![Ekran opadów](Images/Screen4.jpeg) |
+| Statystyki dotyczące deszczu, opadów śniegu, ciśnienia itp. | ![Ekran opadów](Images/Screen4.jpeg) |
 | Godzina wschodu i zachodu słońca dla podanej lokalizacji. | ![Ekran wschodu i zachodu słońca](Images/Screen5.jpeg) |
 | Wykres prognozy temperatury na następne sześć godzin. | ![Ekran prognozy temperatury](Images/Screen6.jpeg) |
 
@@ -36,16 +36,18 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 
 ## Spis części
 
-- Arduino Uno R4 WiFi,
-- przycisk,
-- płytka stykowa,
-- przewody i zworki,
-- rezystor do układu przycisku,
-- monochromatyczny wyświetlacz OLED 128 × 64 px kompatybilny z Adafruit SSD1306,
-- czujnik Adafruit SHT40,
-- przewód lub złącze QWIIC,
-- kabel USB-C,
-- wydrukowany w 3D model obudowy z miejscem na wyświetlacz.
+| Część | Ilość | Cena |
+| --- | ---: | ---: |
+| Arduino Uno R4 WiFi | 1 | ~120zł|
+| Przycisk | 1 | - |
+| Płytka stykowa | 1 | ~ 5zł |
+| Przewody i zworki | 1 zestaw | ~10zł |
+| Rezystor do układu przycisku (np. 100 Ω) | 1 | - |
+| Monochromatyczny wyświetlacz OLED 128 × 64 px kompatybilny z Adafruit SSD1306 | 1 | ~20zł |
+| Czujnik Adafruit SHT40 | 1 | ~35zł |
+| Przewód lub złącze QWIIC | 1 | ~12zł|
+| Kabel USB-C | 1 | - |
+| Wydrukowany w 3D model obudowy z miejscem na wyświetlacz | 1 | - |
 
 ## Wykorzystane biblioteki
 
@@ -82,7 +84,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 
 4. Podłącz wyświetlacz OLED przez magistralę I2C zgodnie z oznaczeniami SDA i SCL.
 5. Podłącz czujnik SHT40 przez port QWIIC.
-6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT_PULLUP`. Więcej informacji o układzie z rezystorem zewnętrznym znajdziesz na stronie [The Robotics Backend -  „Using an external resistor instead of Arduino INPUT_PULLUP”](https://roboticsbackend.com/arduino-input_pullup-pinmode/).
+6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT`. Więcej informacji o układzie z rezystorem zewnętrznym znajdziesz na stronie [The Robotics Backend -  „Using an external resistor instead of Arduino INPUT_PULLUP”](https://roboticsbackend.com/arduino-input_pullup-pinmode/).
 7. Ustaw adres wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
 8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`.
 9. W `JSON.ino` ustaw współrzędne lokalizacji w zmiennej `WEATHER_PATH`.
@@ -90,7 +92,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 
 ## Pliki projektu z kodem
 
-| Plik | Odpowiedzialność |
+| Plik | Zadanie |
 | --- | --- |
 | `arduino_display_clock.ino` | Konfiguracja, setup, obsługa przycisku i główna pętla |
 | `clock.ino` | Synchronizacja czasu i ekran zegara |
@@ -101,12 +103,16 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 | `sun.ino` | Wschód i zachód słońca |
 | `forecast.ino` | Wykres prognozy temperatury |
 
+## Model 3D
+Dla swojego wyświetlacza OLED zaprojektowałem podstawkę w programie Fusion , która umożliwia montaż wyświetlacza w pozycji pionowej. Model jest dostępny w pliku STL `3D_model`.
 
-
+Myślę że większość wyświetlaczy OLED 128 × 64 px będzie pasować do tego modelu. PDF zawierający wymiary wyświetlacza znajduję się w repozytorium pod nazwą `Arduino Display Clock Drawing.pdf`
+![Zdjęcie modelu 3D](Images/next.jpeg)
+![Zdjęcie modelu 3D - ujęcie 2](Images/left.jpeg)
 
 ## Licencja
 **MIT License** dostępna w pliku LICENSE.
 ## Dane
-Weather data is provided by **Open-Meteo API. For more information, visit [Open-Meteo](https://open-meteo.com/).
+Weather data is provided by **Open-Meteo API**. For more information, visit [Open-Meteo](https://open-meteo.com/).
 
 
