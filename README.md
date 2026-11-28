@@ -1,7 +1,7 @@
 # Arduino Display Clock
 
 Projekt biurkowego zegara i wieloekranowego wyświetlacza danych pogodowych zbudowany z Arduino Uno R4 WiFi, wyświetlacza OLED 128 × 64 px i czujnika Adafruit SHT40.
-Powstał jako praktyczny projekt do nauki Arduino, obsługi Wi-Fi, biblioteki RTC, protokołu NTP, czujników oraz pobierania i przetwarzania danych JSON.
+Powstał jako praktyczny projekt do pozyskania nowych umiejętności w zakresie programowania, obsługi Wi-Fi, biblioteki RTC, protokołu NTP, czujników oraz pobierania i przetwarzania danych JSON.
 
 ![Zdjęcie projektu](Images/next2.jpeg)
 
@@ -12,7 +12,7 @@ Urządzenie po uruchomieniu łączy się z siecią Wi-Fi, pobiera aktualny czas 
 Projekt zawiera również:
 - odczyt temperatury i wilgotności z czujnika Adafruit SHT40,
 - aktualną temperaturę, prędkość wiatru i kod pogody WMO pobierane z API Open-Meteo co 15 minut,
-- informacje o opadach deszczu i śniegu oraz ciśnieniu,
+- informacje o opadach deszczu i śniegu oraz ciśnieniu atmosferycznym,
 - godzinę wschodu i zachodu słońca,
 - wykres temperatury dla sześciu kolejnych godzin.
 
@@ -66,7 +66,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 3. Czas jest pobierany z serwera NTP i przeliczany na czas lokalny dla Polski.
 4. Pętla `loop()` obsługuje przełączanie ekranów i aktualizuje dane.
 5. Czujnik SHT40 jest odczytywany co sekundę.
-6. Dane pogodowe z Open-Meteo są pobierane co 15 minut.
+6. Dane pogodowe z Open-Meteo są pobierane co 15 minut przez JSON bez klucza API.
 7. Przycisk przełącza między sześcioma ekranami.
 
 ## Uruchomienie projektu
@@ -79,15 +79,16 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
    #define WIFI_PASS "haslo_sieci"
    ```
    Plik `secrets.h` jest dodany do `.gitignore`, dlatego nie powinien trafiać do repozytorium.
+
 4. Podłącz wyświetlacz OLED przez magistralę I2C zgodnie z oznaczeniami SDA i SCL.
 5. Podłącz czujnik SHT40 przez port QWIIC.
-6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT`; preferowany jest układ z `INPUT_PULLUP` i przyciskiem łączącym pin z GND.
+6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT_PULLUP`. Więcej informacji o układzie z rezystorem zewnętrznym znajdziesz na stronie [The Robotics Backend -  „Using an external resistor instead of Arduino INPUT_PULLUP”](https://roboticsbackend.com/arduino-input_pullup-pinmode/).
 7. Ustaw adres wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
 8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`.
 9. W `JSON.ino` ustaw współrzędne lokalizacji w zmiennej `WEATHER_PATH`.
 10. Zmień nazwę miasta na ekranach pogody i wschodu oraz zachodu słońca, jeśli lokalizacja nie jest Warszawą.
 
-## Pliki projektu
+## Pliki projektu z kodem
 
 | Plik | Odpowiedzialność |
 | --- | --- |
@@ -100,22 +101,12 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 | `sun.ino` | Wschód i zachód słońca |
 | `forecast.ino` | Wykres prognozy temperatury |
 
-## Znane kwestie i plan poprawek
-
-- **Zmienić układ przycisku:** użyć `pinMode(buttonPin, INPUT_PULLUP)` i połączyć przycisk między pinem 2 a GND. Obecna logika reaguje na stan `HIGH`, a konfiguracja `INPUT_PULLUP` wymagałaby obsługi stanu `LOW`.
-- **Usunąć lub zastąpić dane dostępowi:** zweryfikować lokalny plik `secrets.h` i w razie użycia rzeczywistych danych zmienić hasło Wi-Fi. Nie dodawać tego pliku do repozytorium.
-- **Poprawić obsługę błędów czujnika:** po nieudanym `sht4.begin()` nie powinno wykonywać się odczytywania oraz ustawiania parametrów czujnika.
-- **Skrócić długość opisów pogody:** część nazw kodów WMO może nie zmieścić się na jednym ekranie OLED.
-- **Dodać timeouty i ponawianie połączenia Wi-Fi:** zapobiegają zawieszeniu urządzenia podczas utraty sieci.
-- **Przenieść dane lokalizacji i nazwę miasta do jednego miejsca:** uniknie to konieczności ręcznej zmiany ich w wielu plikach.
-- **Dodać prosty ekran statusu:** można pokazać stan Wi-Fi, ostatnią synchronizację czasu i ostatnią aktualizację pogody.
-- **Poprawić komentarze o częstotliwości:** aktualna synchronizacja czasu to 30 minut, a ponawianie po błędzie następuje co 70 sekund.
 
 
 
 ## Licencja
-MIT License dostępna w pliku LICENSE
+**MIT License** dostępna w pliku LICENSE.
 ## Dane
-Weather data is provided by Open-Meteo API. For more information, visit [Open-Meteo](https://open-meteo.com/).
+Weather data is provided by **Open-Meteo API. For more information, visit [Open-Meteo](https://open-meteo.com/).
 
 
