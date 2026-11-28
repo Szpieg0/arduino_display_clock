@@ -1,6 +1,6 @@
-# Arduino Display Clock
+**🇬🇧English version of README is available [here](README-EN.md).**
 
-**English version of README is available [here](README-EN.md).**
+# Arduino Display Clock
 
 Projekt biurkowego zegara i wieloekranowego wyświetlacza danych pogodowych zbudowany z Arduino Uno R4 WiFi, wyświetlacza OLED 128 × 64 px i czujnika Adafruit SHT40.
 Powstał jako praktyczny projekt do pozyskania nowych umiejętności w zakresie programowania, obsługi Wi-Fi, biblioteki RTC, protokołu NTP, czujników oraz pobierania i przetwarzania danych JSON.
