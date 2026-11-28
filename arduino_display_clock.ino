@@ -72,8 +72,8 @@ unsigned long lastSync = 0;
 time_t syncEpoch = 0;
 unsigned long syncMillis = 0;
 bool timeSynced = false;
-const unsigned long SYNC_INTERVAL = 1800000UL;   // 10 min
-const unsigned long RETRY_INTERVAL = 70000UL;    // 7s
+const unsigned long SYNC_INTERVAL = 1800000UL;   // 30 min
+const unsigned long RETRY_INTERVAL = 7000UL;    // 7s
 const unsigned long tempInterval = 1000;  //1 second
 
 const int screens = 5; // number of screens - 1
