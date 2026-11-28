@@ -161,11 +161,11 @@ void loop() {
       break;
       }
     case 3: {
-      sunScreen();
+      rainScreen();
       break;
       }
     case 4: {
-      rainScreen();
+      sunScreen();
       break;
       }
   

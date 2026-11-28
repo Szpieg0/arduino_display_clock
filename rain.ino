@@ -22,10 +22,11 @@ void rainScreen(){
   display.print(F(" mm"));
 
   display.setCursor(0, 16);
-  display.print(F("H.Rain/Shower "));
+  display.print(F("Hour R/S "));
   display.print(hourRain, 1);
-  display.print(F(" "));
+  display.print(F("/"));
   display.print(hourShowers, 1);
+  display.print(F(" mm"));
 
   display.setCursor(0, 24);
   display.print(F("Snow "));
