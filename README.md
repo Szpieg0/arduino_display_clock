@@ -6,7 +6,7 @@ Projekt biurkowego zegara i wieloekranowego wyświetlacza danych pogodowych zbud
 Powstał jako praktyczny projekt do pozyskania nowych umiejętności w zakresie programowania, obsługi Wi-Fi, biblioteki RTC, protokołu NTP, czujników oraz pobierania i przetwarzania danych JSON.
 
 <img src="Images/next2.jpeg" alt="Zdjęcie projektu" width="300">
-<img src="Images/gif.gif" alt="Gif przedstawiający działanie projektu" width="300">
+<img src="Images/gif.GIF" alt="Gif przedstawiający działanie projektu" width="300">
 
 ## Dokładny opis i założenia projektu
 
