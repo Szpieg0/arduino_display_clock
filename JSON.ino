@@ -3,9 +3,9 @@ const int  WEATHER_PORT   = 443;
 const char WEATHER_PATH[] =
   "/v1/forecast?latitude=52.2297&longitude=21.0122"
   "&current=temperature_2m,wind_speed_10m,weather_code"
-  "&hourly=precipitation_probability,precipitation,rain,showers,snowfall,snow_depth,pressure_msl"
+  "&hourly=temperature_2m,precipitation_probability,precipitation,rain,showers,snowfall,snow_depth,pressure_msl"
   "&daily=sunrise,sunset,uv_index_max,rain_sum,showers_sum,snowfall_sum"
-  "&forecast_days=1&forecast_hours=1&timezone=Europe%2FWarsaw";
+  "&forecast_days=1&forecast_hours=6&timezone=Europe%2FWarsaw";
 
 const unsigned long WEATHER_INTERVAL = 900000UL;   // 15 minutes
 const unsigned long WEATHER_RETRY    = 60000UL;    // 1 min after error
@@ -24,6 +24,8 @@ float uvMax        = 0;   //in UV Scale
 float rainSum      = 0;   // mm, daily
 float showersSum   = 0;   // mm, daily
 float snowfallSum  = 0;   // cm, daily
+float hourlyTemp[6];
+int   hourlyHour[6];
 String sunriseStr = "--:--";     // sunrise
 String sunsetStr  = "--:--";     // sunset
 bool weatherValid = false;
@@ -81,6 +83,12 @@ bool fetchWeather() {
   sunriseStr  = String(sr).substring(11, 16);
   sunsetStr   = String(ss).substring(11, 16);
   weatherValid = true;
+
+  for (int i = 0; i < 6; i++) {
+  hourlyTemp[i] = hr["temperature_2m"][i];
+  const char* t = hr["time"][i];
+  hourlyHour[i] = t ? atoi(t + 11) : 0;
+}
   return true;
 }
 

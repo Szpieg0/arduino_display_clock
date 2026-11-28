@@ -71,7 +71,7 @@ const unsigned long SYNC_INTERVAL = 1800000UL;   // 10 min
 const unsigned long RETRY_INTERVAL = 70000UL;    // 7s
 const unsigned long tempInterval = 1000;  //1 second
 
-const int screens = 4; // number of screens + 1
+const int screens = 5; // number of screens - 1
 int screenState = 0;
 
 bool connectToWiFi(unsigned long timeoutMs = 20000);
@@ -168,6 +168,10 @@ void loop() {
       sunScreen();
       break;
       }
+    case 5: {
+      forecastScreen();
+      break;
+    }
   
   }
   
