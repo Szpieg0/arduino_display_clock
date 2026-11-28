@@ -19,6 +19,11 @@ Projekt zawiera również:
 
 Przy zmianach połączenia, niepoprawnych danych lub niedostępności API ekran może wyświetlić komunikat „No data!”.
 
+## Mój udział w tworzeniu projektu
+Podczas planowania projektu wziąłem sobie za cel nie używanie bez pomyślenia AI tylko to ja chciałem zbudować bazę, napisać kod i w razie problemów użyć AI do debugowania.
+W razie problemów z kodem korzystałem z AI do debugowania i szukania rozwiązań, ale nie kopiowałem gotowych rozwiązań.
+Myślę, że udało mi się to osiągnąć, gdyż wszystkie pliki starałem się napisać samodzielnie a w nielicznych przypadkach posiłkowałem się pomocą od Claude w budowaniu skomplikownych funkcji takich jak Parser JSON czy rozpoznanie czasu letniego lub zimowego.
+Nawet jeśli niektórych elementów kodu nie pisałem sam to czytałem je uważnie i starałem się zrozumieć jak działają.
 
 ## Ekrany projektu
 
@@ -88,8 +93,13 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT`. Więcej informacji o układzie z rezystorem zewnętrznym znajdziesz na stronie [The Robotics Backend - „Using an external resistor instead of Arduino INPUT_PULLUP”](https://roboticsbackend.com/arduino-input_pullup-pinmode/).
 7. Ustaw adres wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
 8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`.
+9. W `clock.ino` w funkcji isSummerTime ustaw odpowienie wartości tak, aby pasowały do twojej strefy czasowej. Domyślnie jest to dla Polski ustawiony.
 9. W `JSON.ino` ustaw współrzędne lokalizacji w zmiennej `WEATHER_PATH`.
 10. Zmień nazwę miasta na ekranach pogody i wschodu oraz zachodu słońca, jeśli lokalizacja nie jest Warszawą.
+
+## Uwagi dotyczące urzuchomienia projektu
+- Mój kod korzysta z biblioteki `ArduinoJson` w wersji 6.21.1, która jest kompatybilna z Arduino IDE 2.3.0 i nowszymi.
+
 
 ## Pliki projektu z kodem
 
