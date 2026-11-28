@@ -1,9 +1,10 @@
-//Constant libraries
+//IFs for arduino board
 #if defined(ARDUINO_PORTENTA_C33)
 #include <WiFiC3.h>
 #elif defined(ARDUINO_UNOWIFIR4)
 #include <WiFiS3.h>
 #endif
+//libraries
 #include "RTC.h"
 #include <NTPClient.h>
 #include <WiFiUdp.h>
@@ -13,12 +14,14 @@
 #include "Adafruit_SHT4x.h"
 #include <ArduinoJson.h>
 #include "secrets.h"
+
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 #define OLED_RESET -1
 #define SCREEN_ADDRESS 0x3C //For my OLED display
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
+//Loading Icon below the "Connecting" screen
 const unsigned char loadingIcon[] PROGMEM = {
   0x00, 0x07, 0x00, 0x00,
   0x00, 0x1F, 0xC0, 0x00,
@@ -52,12 +55,14 @@ const unsigned char loadingIcon[] PROGMEM = {
 };
 
 WiFiUDP Udp;
-NTPClient timeClient(Udp, "pl.pool.ntp.org"); //NTP server
+NTPClient timeClient(Udp, "pl.pool.ntp.org"); //NTP server in Poland
 
 Adafruit_SHT4x sht4 = Adafruit_SHT4x();
+
 //Button
 const int buttonPin = 2; 
 bool lastButtonState = false;
+
 bool needsRefresh = true;
 
 //variables for time sync
@@ -75,11 +80,10 @@ const int screens = 5; // number of screens - 1
 int screenState = 0;
 
 bool connectToWiFi(unsigned long timeoutMs = 20000);
+
 //temp variables
 float liveTemp;
 float liveHumi;
-
-//Przygotowanie wszystkich modułów:
 
 void setup(){
   Serial.begin(9600);
@@ -135,7 +139,7 @@ void loop() {
     needsRefresh = true;
     lastButtonState = true;
   }
-  
+  //Screen Switch
   switch (screenState){
     case 0: {
       int sec = utcNow() % 60;
@@ -180,8 +184,6 @@ void loop() {
 }
 
 
-
-//        FUNCTIONS for all screens:
 bool connectToWiFi(unsigned long timeoutMs) {
   unsigned long start = millis();
   WiFi.begin(WIFI_SSID, WIFI_PASS);
@@ -194,11 +196,4 @@ bool connectToWiFi(unsigned long timeoutMs) {
   }
   Serial.println("Connected");
   return true;
-}
-
-String twoDigits(int value) {
-  if (value < 10) {
-    return "0" + String(value);
-  }
-  return String(value);
 }

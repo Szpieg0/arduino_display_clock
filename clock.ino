@@ -2,24 +2,47 @@
 void clockScreen(){
   if (syncEpoch == 0) {
   display.clearDisplay();
+  display.setTextSize(1);
+  display.setCursor(0,0);
+  display.print(F("Not synced..."));
   display.setTextSize(4);
   display.setCursor(0, 15);
   display.print(F("--:--"));
   display.display();
   return;
 }
-  RTCTime currentTime = getLocalTime();
+  RTCTime currentTime = getLocalTime();  //Class for Live Time
   int currentHour = currentTime.getHour();
   int currentMinutes = currentTime.getMinutes();
   int currentSeconds = currentTime.getSeconds();
   display.clearDisplay();
+  display.setTextSize(1);
+  display.setCursor(0, 0);
+  display.print(secondsToday());
   display.setTextSize(4);
   display.setCursor(0, 15);
   display.print(formatTime(currentHour, currentMinutes));
   display.setTextSize(1);
   display.setCursor(115, 50);
   display.print(twoDigits(currentSeconds));
+  display.drawCircle(display.getCursorX(), 60, 18, SSD1306_WHITE);
   display.display();
+}
+
+void maintainTime() {                // true            false
+  unsigned long interval = timeSynced ? SYNC_INTERVAL : RETRY_INTERVAL; // If timeSynced is true than interval is SYNC_INTERVAL etc.
+  if (millis() - lastSync < interval) return;
+  lastSync = millis();
+
+  display.fillCircle(0, 60, 3, SSD1306_WHITE);
+  display.display();
+
+  if (WiFi.status() != WL_CONNECTED) {
+    if (!connectToWiFi(10000)) return;
+  }
+  if (syncTime()) {
+    timeSynced = true;
+  }
 }
 
 String formatTime(int hour, int minute) {
@@ -27,7 +50,7 @@ String formatTime(int hour, int minute) {
 }
 
 
-bool syncTime() {
+bool syncTime() {       //client sync of Time
   timeClient.end();
   timeClient.begin();
   if (timeClient.forceUpdate()) {
@@ -49,7 +72,6 @@ bool isSummerTime(int y, int m, int d, int h) {   // All in UTC
   int lastSun = 31 - (5 * y / 4 + 1) % 7;          // October
   return d < lastSun || (d == lastSun && h < 1);
 }
-
 RTCTime getLocalTime() {
   RTCTime utc(utcNow());
   bool summer = isSummerTime(utc.getYear(), Month2int(utc.getMonth()), utc.getDayOfMonth(), utc.getHour());
@@ -57,22 +79,20 @@ RTCTime getLocalTime() {
   return RTCTime(local);
 }
 
-time_t utcNow() {
+
+time_t utcNow() {               //utcNow is using millis() as the most accurate clock on arduino board
   return syncEpoch + (millis() - syncMillis) / 1000;
 }
 
-void maintainTime() {
-  unsigned long interval = timeSynced ? SYNC_INTERVAL : RETRY_INTERVAL; // If timeSynced is true than interval is SYNC_INTERVAL etc.
-  if (millis() - lastSync < interval) return;
-  lastSync = millis();
-
-  display.fillCircle(0, 60, 3, SSD1306_WHITE);
-  display.display();
-
-  if (WiFi.status() != WL_CONNECTED) {
-    if (!connectToWiFi(10000)) return;
+String twoDigits(int value) {
+  if (value < 10) {
+    return "0" + String(value);
   }
-  if (syncTime()) {
-    timeSynced = true;
-  }
+  return String(value);
+}
+
+unsigned long secondsToday(){
+  RTCTime t = getLocalTime();
+  unsigned long seconds = t.getHour() * 3600UL + t.getMinutes() * 60UL + t.getSeconds();
+  return(seconds);
 }

@@ -39,7 +39,6 @@ void weatherScreen(){
 
 
 
-
 void forecastScreen(){
   if (needsRefresh == true){
   display.clearDisplay();
