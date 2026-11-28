@@ -1,5 +1,7 @@
 # Arduino Display Clock
 
+**English version of README is available [here](README-EN.md).**
+
 Projekt biurkowego zegara i wieloekranowego wyświetlacza danych pogodowych zbudowany z Arduino Uno R4 WiFi, wyświetlacza OLED 128 × 64 px i czujnika Adafruit SHT40.
 Powstał jako praktyczny projekt do pozyskania nowych umiejętności w zakresie programowania, obsługi Wi-Fi, biblioteki RTC, protokołu NTP, czujników oraz pobierania i przetwarzania danych JSON.
 
@@ -120,7 +122,6 @@ Dla swojego wyświetlacza OLED zaprojektowałem podstawkę w programie Fusion, k
 Myślę, że większość wyświetlaczy OLED 128 × 64 px będzie pasować do tego modelu. PDF zawierający wymiary wyświetlacza znajduje się w repozytorium pod nazwą `Arduino Display Clock Drawing.pdf`
 <img src="Images/next.jpeg" alt="Zdjęcie modelu 3D" width="300">
 <img src="Images/left.jpeg" alt="Zdjęcie modelu 3D - ujęcie 2" width="300">
-
 
 ## Licencja
 **MIT License** dostępna w pliku LICENSE.
