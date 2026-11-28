@@ -99,7 +99,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 10. W `JSON.ino` ustaw współrzędne lokalizacji w zmiennej `WEATHER_PATH`.
 11. Zmień nazwę miasta na ekranach pogody i wschodu oraz zachodu słońca, jeśli lokalizacja nie jest Warszawą.
 
-## Uwagi dotyczące urzuchomienia projektu
+## Uwagi dotyczące uruchomienia projektu
 - Mój kod korzysta z biblioteki `ArduinoJson` w wersji 6.21.1, która jest kompatybilna z Arduino IDE 2.3.0 i nowszymi.
 
 
