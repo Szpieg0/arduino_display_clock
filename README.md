@@ -4,6 +4,7 @@ Projekt biurkowego zegara i wieloekranowego wyświetlacza danych pogodowych zbud
 Powstał jako praktyczny projekt do pozyskania nowych umiejętności w zakresie programowania, obsługi Wi-Fi, biblioteki RTC, protokołu NTP, czujników oraz pobierania i przetwarzania danych JSON.
 
 ![Zdjęcie projektu](Images/next2.jpeg)
+![Gif przedstawiający działanie projektu](Images/gif.gif)
 
 ## Dokładny opis i założenia projektu
 
@@ -16,7 +17,7 @@ Projekt zawiera również:
 - godzinę wschodu i zachodu słońca,
 - wykres temperatury dla sześciu kolejnych godzin.
 
-Przy zmianach połączenia, niepoprawnym danych lub niedostępności API ekran może wyświetlić komunikat „No data!”.
+Przy zmianach połączenia, niepoprawnych danych lub niedostępności API ekran może wyświetlić komunikat „No data!”.
 
 
 ## Ekrany projektu
@@ -84,7 +85,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 
 4. Podłącz wyświetlacz OLED przez magistralę I2C zgodnie z oznaczeniami SDA i SCL.
 5. Podłącz czujnik SHT40 przez port QWIIC.
-6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT`. Więcej informacji o układzie z rezystorem zewnętrznym znajdziesz na stronie [The Robotics Backend -  „Using an external resistor instead of Arduino INPUT_PULLUP”](https://roboticsbackend.com/arduino-input_pullup-pinmode/).
+6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT`. Więcej informacji o układzie z rezystorem zewnętrznym znajdziesz na stronie [The Robotics Backend - „Using an external resistor instead of Arduino INPUT_PULLUP”](https://roboticsbackend.com/arduino-input_pullup-pinmode/).
 7. Ustaw adres wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
 8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`.
 9. W `JSON.ino` ustaw współrzędne lokalizacji w zmiennej `WEATHER_PATH`.
@@ -104,9 +105,9 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 | `forecast.ino` | Wykres prognozy temperatury |
 
 ## Model 3D
-Dla swojego wyświetlacza OLED zaprojektowałem podstawkę w programie Fusion , która umożliwia montaż wyświetlacza w pozycji pionowej. Model jest dostępny w pliku STL `3D_model`.
+Dla swojego wyświetlacza OLED zaprojektowałem podstawkę w programie Fusion, która umożliwia montaż wyświetlacza w pozycji pionowej. Model jest dostępny w pliku STL `3D_model`.
 
-Myślę że większość wyświetlaczy OLED 128 × 64 px będzie pasować do tego modelu. PDF zawierający wymiary wyświetlacza znajduję się w repozytorium pod nazwą `Arduino Display Clock Drawing.pdf`
+Myślę, że większość wyświetlaczy OLED 128 × 64 px będzie pasować do tego modelu. PDF zawierający wymiary wyświetlacza znajduje się w repozytorium pod nazwą `Arduino Display Clock Drawing.pdf`
 ![Zdjęcie modelu 3D](Images/next.jpeg)
 ![Zdjęcie modelu 3D - ujęcie 2](Images/left.jpeg)
 
