@@ -22,8 +22,7 @@ Projekt zawiera również:
 Przy zmianach połączenia, niepoprawnych danych lub niedostępności API ekran może wyświetlić komunikat „No data!”.
 
 ## Mój udział w tworzeniu projektu
-Podczas planowania projektu wziąłem sobie za cel nie używanie bez pomyślenia AI tylko to ja chciałem zbudować bazę, napisać kod i w razie problemów użyć AI do debugowania.
-W razie problemów z kodem korzystałem z AI do debugowania i szukania rozwiązań, ale nie kopiowałem gotowych rozwiązań.
+Podczas planowania projektu wziąłem sobie za cel nie używanie bez pomyślenia AI, tylko to ja chciałem zbudować bazę, napisać kod i w razie problemów użyć AI do debugowania.
 Myślę, że udało mi się to osiągnąć, gdyż wszystkie pliki starałem się napisać samodzielnie a w nielicznych przypadkach posiłkowałem się pomocą od Claude w budowaniu skomplikownych funkcji takich jak Parser JSON czy rozpoznanie czasu letniego lub zimowego.
 Nawet jeśli niektórych elementów kodu nie pisałem sam to czytałem je uważnie i starałem się zrozumieć jak działają.
 
