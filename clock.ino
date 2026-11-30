@@ -40,6 +40,7 @@ void maintainTime() {                // true            false
   if (WiFi.status() != WL_CONNECTED) {
     if (!connectToWiFi(10000)) return;
   }
+  
   if (syncTime()) {
     timeSynced = true;
   }
@@ -51,8 +52,6 @@ String formatTime(int hour, int minute) {
 
 
 bool syncTime() {       //client sync of Time
-  timeClient.end();
-  timeClient.begin();
   if (timeClient.forceUpdate()) {
   syncEpoch = timeClient.getEpochTime();
   syncMillis = millis();
