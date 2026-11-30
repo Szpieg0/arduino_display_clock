@@ -10,7 +10,7 @@ Powstał jako praktyczny projekt do pozyskania nowych umiejętności w zakresie 
 
 ## Dokładny opis i założenia projektu
 
-Urządzenie po uruchomieniu łączy się z siecią Wi-Fi, pobiera aktualny czas z serwera NTP i następnie utrzymuje zegar w oparciu o RTC oraz czas liczony przez mikrokontroler w funkcji millis(). Synchronizacja czasu odbywa się co 30 minut, a w razie problemu połączenia kod ponawia próbę co 3 sekundy.
+Urządzenie po uruchomieniu łączy się z siecią Wi-Fi, pobiera aktualny czas z serwera NTP i następnie utrzymuje zegar w oparciu o RTC oraz czas liczony przez mikrokontroler w funkcji millis(). Synchronizacja czasu odbywa się co 30 minut, a w razie problemu połączenia kod ponawia próbę co 5 i pół sekundy.
 
 Projekt zawiera również:
 - odczyt temperatury i wilgotności z czujnika Adafruit SHT40,

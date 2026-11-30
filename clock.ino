@@ -1,15 +1,23 @@
 //Main Clock Screen
 void clockScreen(){
+  if (syncTimeErrorScreen == true){
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setCursor(0,0);
+    display.print(F("syncTime error!!!"));
+    display.display();
+    return;
+  }
   if (syncEpoch == 0) {
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setCursor(0,0);
-  display.print(F("Not synced..."));
-  display.setTextSize(4);
-  display.setCursor(0, 15);
-  display.print(F("--:--"));
-  display.display();
-  return;
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setCursor(0,0);
+    display.print(F("Not synced..."));
+    display.setTextSize(4);
+    display.setCursor(0, 15);
+    display.print(F("--:--"));
+    display.display();
+    return;
 }
   RTCTime currentTime = getLocalTime();  //Class for Live Time
   int currentHour = currentTime.getHour();
@@ -38,11 +46,19 @@ void maintainTime() {                // true            false
   display.display();
 
   if (WiFi.status() != WL_CONNECTED) {
-    if (!connectToWiFi(10000)) return;
+    if (!connectToWiFi(5000)) {
+      return;
+    }
   }
-  
+
+  timeClient.end();
+  timeClient.begin();
+
   if (syncTime()) {
     timeSynced = true;
+    syncTimeErrorScreen = false;
+  } else {
+    syncTimeErrorScreen = true;
   }
 }
 
@@ -51,12 +67,15 @@ String formatTime(int hour, int minute) {
 }
 
 
-bool syncTime() {       //client sync of Time
-  if (timeClient.forceUpdate()) {
-  syncEpoch = timeClient.getEpochTime();
-  syncMillis = millis();
-  return true;
-}
+bool syncTime() {
+  for (int i = 0; i < 3; i++) {
+    if (timeClient.forceUpdate()) {
+      syncEpoch = timeClient.getEpochTime();
+      syncMillis = millis();
+      return true;
+    }
+    delay(700);
+  }
   return false;
 }
 

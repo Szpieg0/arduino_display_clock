@@ -73,8 +73,9 @@ time_t syncEpoch = 0;
 unsigned long syncMillis = 0;
 bool timeSynced = false;
 const unsigned long SYNC_INTERVAL = 1800000UL;   // 30 min
-const unsigned long RETRY_INTERVAL = 3000UL;    // 3s
+const unsigned long RETRY_INTERVAL = 5500UL;    // 3s
 const unsigned long tempInterval = 1000;  //1 second
+bool syncTimeErrorScreen = false;
 
 const int screens = 5; // number of screens - 1
 int screenState = 0;
@@ -194,6 +195,14 @@ bool connectToWiFi(unsigned long timeoutMs) {
     }
     delay(500);
   }
-  Serial.println("Connected");
+  unsigned long ipStart = millis();
+  while (WiFi.localIP() == IPAddress(0, 0, 0, 0) && millis() - ipStart < 5000) {
+    delay(100);
+  }
+  if (WiFi.localIP() == IPAddress(0, 0, 0, 0)) {
+    Serial.println("No IP address");
+    return false;
+  }
+  Serial.print("Connected");
   return true;
 }
