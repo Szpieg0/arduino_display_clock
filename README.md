@@ -22,9 +22,10 @@ Projekt zawiera również:
 Przy zmianach połączenia, niepoprawnych danych lub niedostępności API ekran powinien wyświetlić komunikat „No data!”.
 
 ## Mój udział w tworzeniu projektu
-Podczas przygotowywania projektu kierowałem się zasadą, że AI ma być używana jako mój pomocnik a nie jako coś, co napisze cały kod za mnie.
-Myślę, że udało mi się to osiągnąć, gdyż wszystkie pliki starałem się napisać samodzielnie a w nielicznych przypadkach posiłkowałem się pomocą od Claude w budowaniu skomplikownych funkcji takich jak Parser JSON czy rozpoznanie czasu letniego lub zimowego.
-Nawet jeśli niektórych elementów kodu nie pisałem sam to czytałem je uważnie i starałem się zrozumieć jak działają abym miał wiedzę jak działa mój własny projekt:)
+Podczas przygotowywania projektu kierowałem się zasadą, że AI ma być używane jako mój pomocnik, a nie jako coś, co napisze cały kod za mnie.
+Myślę, że udało mi się to osiągnąć, gdyż wszystkie pliki starałem się napisać samodzielnie a w nielicznych przypadkach posiłkowałem się pomocą od Claude w budowaniu skomplikownych funkcji takich jak parser JSON czy rozpoznanie czasu letniego lub zimowego.
+Nawet jeśli niektórych elementów kodu nie pisałem sam to czytałem je uważnie i starałem się zrozumieć jak działają abym miał wiedzę jak działa mój własny projekt 😁
+Również zaprzeczyć nie mogę że sporo rozmawiałem z Gemini i Claude na temat działania niektórych bibliotek aby też wiedzieć jak co działa na przyszłość. Łącznie przez 13 godzin tworzenia projektu przypomniałem sobie sporo wiedzy z zakresu C++ i Arduino, a także nauczyłem się wielu nowych rzeczy.
 
 ## Ekrany projektu
 | Ekran | Zdjęcie |
@@ -113,6 +114,17 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 | `sun.ino` | Wschód i zachód słońca |
 | `forecast.ino` | Wykres prognozy temperatury |
 
+## Niektóre problemy które napotkałem podczas tworzenia projektu
+ - Problem z aktualizacją czasu przez serwery NTP. Gdy korzystałem z jednego serwera to po pierwszym podłączeniu płytki po dłuższym czasie zawsze wyświetlacz pokazywał błąd NTP, Dopiero po wielu zmianach, wydłużeniu czasu oczekiwania i dodaniu kilku serwerów NTP które są próbowane po kolei udało mi się rozwiązać ten problem,
+ - Nie zajmowałem się wcześniej zbyt dużo parsowaniem JSON więc akurat w tym module mocno pomógł mi Claude a ja studiowałem jego kod i starałem się go zrozumieć. Było to szybsze zdecydowanie rozwiązanie niż samodzielne szukanie w dokumentacji i przykładach,
+ - Gdy synchronizacja czasu nie zadziałała porawnie to moduł czasu liczył od piwrszego styczna 1970 roku,
+ - Tekst w niektórych miejsach nie mieścił się w wyświetlaczu i trzeba było go skracać lub zmieniać układ graficzny,
+ - Dodałem rezystor zewnętrzny do układu z przyciskiem i teraz działa on poprawnie,
+ - W niektórych miejscach musiałem dodać zmienną bool needsReftesh aby ekran nie był przemęczonym ciągłym odświerzaniem,
+ - zegar wewnętrzny RTC był bardzo niedokładny bo co minutę śpieszył się o jedną lub dwie sekundy więc przeszedłem na synchronizację czasu z NTP i liczenie w 100% później czasu z millis() więc aktualnie zegar jest bardzo dokładny i nie wymaga kalibracji.
+
+
+ 
 ## Model 3D
 Dla swojego wyświetlacza OLED zaprojektowałem podstawkę w programie Fusion, która umożliwia montaż wyświetlacza w pozycji poziomej. Model jest dostępny w pliku STL `3D_model`.
 
@@ -124,5 +136,4 @@ Myślę, że większość wyświetlaczy OLED 128 × 64 px 1,1 Inchbędzie pasowa
 **MIT License** dostępna w pliku LICENSE.
 ## Dane
 Weather data is provided by **Open-Meteo API**. For more information, visit [Open-Meteo](https://open-meteo.com/).
-
 
