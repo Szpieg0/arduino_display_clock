@@ -1,13 +1,5 @@
 //Main Clock Screen
 void clockScreen(){
-  if (syncTimeErrorScreen == true){
-    display.clearDisplay();
-    display.setTextSize(1);
-    display.setCursor(0,0);
-    display.print(F("syncTime error!!!"));
-    display.display();
-    return;
-  }
   if (syncEpoch == 0) {
     display.clearDisplay();
     display.setTextSize(1);
@@ -50,15 +42,8 @@ void maintainTime() {                // true            false
       return;
     }
   }
-
-  timeClient.end();
-  timeClient.begin();
-
   if (syncTime()) {
     timeSynced = true;
-    syncTimeErrorScreen = false;
-  } else {
-    syncTimeErrorScreen = true;
   }
 }
 
@@ -68,13 +53,19 @@ String formatTime(int hour, int minute) {
 
 
 bool syncTime() {
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < ntpServerCount; i++) {
+    timeClient.end();
+    timeClient.setPoolServerName(ntpServers[i]);
+    timeClient.begin();
+    Serial.print("NTP try: ");
+    Serial.println(ntpServers[i]);
     if (timeClient.forceUpdate()) {
       syncEpoch = timeClient.getEpochTime();
       syncMillis = millis();
       return true;
     }
-    delay(700);
+    Serial.println("Ntp Fail");
+    delay(650);
   }
   return false;
 }

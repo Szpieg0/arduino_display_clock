@@ -55,7 +55,10 @@ const unsigned char loadingIcon[] PROGMEM = {
 };
 
 WiFiUDP Udp;
-NTPClient timeClient(Udp, "pl.pool.ntp.org"); //NTP server in Poland
+const char* ntpServers[] = {"time.google.com", "time.cloudflare.com", "pl.pool.ntp.org", "tempus1.gum.gov.pl"};
+const int ntpServerCount = 4;
+
+NTPClient timeClient(Udp, ntpServers[0], 0, 60000);
 
 Adafruit_SHT4x sht4 = Adafruit_SHT4x();
 
@@ -73,9 +76,8 @@ time_t syncEpoch = 0;
 unsigned long syncMillis = 0;
 bool timeSynced = false;
 const unsigned long SYNC_INTERVAL = 1800000UL;   // 30 min
-const unsigned long RETRY_INTERVAL = 5500UL;    // 3s
+const unsigned long RETRY_INTERVAL = 5500UL;    // 5,5s
 const unsigned long tempInterval = 1000;  //1 second
-bool syncTimeErrorScreen = false;
 
 const int screens = 5; // number of screens - 1
 int screenState = 0;
@@ -87,7 +89,7 @@ float liveTemp;
 float liveHumi;
 
 void setup(){
-  Serial.begin(9600);
+  Serial.begin(115200);
   Wire1.begin();
   pinMode(buttonPin, INPUT);
   pinMode(LED_BUILTIN, OUTPUT);
@@ -203,6 +205,6 @@ bool connectToWiFi(unsigned long timeoutMs) {
     Serial.println("No IP address");
     return false;
   }
-  Serial.print("Connected");
+  Serial.println("Connected");
   return true;
 }
