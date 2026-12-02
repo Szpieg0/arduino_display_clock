@@ -16,17 +16,17 @@ void weatherScreen(){
   display.setTextSize(3);
   display.setCursor(0, 14);
   display.print(weatherTemp, 1);
-  display.drawCircle(display.getCursorX() + 4, 16, 3, SSD1306_WHITE);
+  display.drawCircle(display.getCursorX() + 4, 14, 3, SSD1306_WHITE);
   display.setCursor(display.getCursorX() + 12, 14);
   display.print(F("C"));
 
   display.setTextSize(1);
-  display.setCursor(0, 44);
+  display.setCursor(0, 40);
   display.print("WMO Code: ");
-  display.setCursor(display.getCursorX() + 4,44);
+  display.setCursor(0,48);
   display.print(weatherCodeText(weatherCode));
 
-  display.setCursor(0, 56);
+  display.setCursor(0, 57);
   display.print(F("Wind : "));
   display.print(weatherWind, 0);
   display.print(F(" km/h"));
