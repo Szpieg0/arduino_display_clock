@@ -164,23 +164,23 @@ void loop() {
         break;
       }
     case 2: {
+      dateScreen();
+      break;
+    }
+    case 3: {
       weatherScreen();
       break;
       }
-    case 3: {
+    case 4: {
       rainScreen();
       break;
       }
-    case 4: {
+    case 5: {
       sunScreen();
       break;
       }
-    case 5: {
-      forecastScreen();
-      break;
-    }
     case 6: {
-      dateScreen();
+      forecastScreen();
       break;
     }
   

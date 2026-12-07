@@ -1,3 +1,46 @@
-dateScreen(){
-  
+void dateScreen() {
+  if (needsRefresh == true){
+
+    RTCTime currentTime = getLocalTime();  //localTime is in clock.ino
+    int currentDayOfMonth = currentTime.getDayOfMonth();
+    int currentYear = currentTime.getYear();
+    Month currentMonth = currentTime.getMonth();  //enum
+    DayOfWeek currentDayOfWeek = currentTime.getDayOfWeek();
+
+    int numberOfMonth = Month2int(currentTime.getMonth());
+
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setCursor(0, 0);
+    display.print(" ");
+
+    display.setCursor(20,8);
+    display.setTextSize(3);
+    display.print(twoDigits(currentDayOfMonth));
+    display.print(".");
+    display.print(numberOfMonth);
+
+    display.setTextSize(1);
+    display.setCursor(80,20);
+    display.print(currentYear);
+    display.display();
+
+    needsRefresh = false;
+  } 
+  else {
+    return;
+  }
+}
+
+const char* dayName(DayOfWeek day) {
+  switch (day) {
+    case DayOfWeek::MONDAY:  return "Monday";
+    case DayOfWeek::TUESDAY: return "Tuesday";
+    case DayOfWeek::WEDNESDAY:  return "Wednesday";
+    case DayOfWeek::THURSDAY: return "Thursday";
+    case DayOfWeek::FRIDAY:  return "Friday";
+    case DayOfWeek::SATURDAY: return "Saturday";
+    case DayOfWeek::SUNDAY: return "Sunday";
+    default: return "?";
+  }
 }
