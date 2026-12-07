@@ -14,17 +14,23 @@ void dateScreen() {
     display.setCursor(0, 0);
     display.print(" ");
 
-    display.setCursor(20,8);
+    display.setCursor(18,10);
     display.setTextSize(3);
     display.print(twoDigits(currentDayOfMonth));
     display.print(".");
     display.print(numberOfMonth);
 
     display.setTextSize(1);
-    display.setCursor(80,20);
+    display.setCursor(100,0);
     display.print(currentYear);
-    display.display();
 
+    display.setTextSize(2);
+    display.setCursor(0,34);
+    display.print("Saturday");
+    //display.print(dayName(currentDayOfWeek));
+
+
+    display.display();
     needsRefresh = false;
   } 
   else {
