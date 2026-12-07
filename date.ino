@@ -9,16 +9,26 @@ void dateScreen() {
 
     int numberOfMonth = Month2int(currentTime.getMonth());
 
+    int daysInYear = 0;
+
+    if (isLeapYear(currentYear)) {
+      daysInYear = 365 + 1;
+      } else {
+      daysInYear = 365;
+    }
+
     display.clearDisplay();
     display.setTextSize(1);
     display.setCursor(0, 0);
-    display.print(" ");
+    display.print(dayOfYear(currentDayOfMonth, numberOfMonth, currentYear));
+    display.print(F("/"));
+    display.print(daysInYear);
 
     display.setCursor(18,10);
     display.setTextSize(3);
     display.print(twoDigits(currentDayOfMonth));
     display.print(".");
-    display.print(numberOfMonth);
+    display.print(twoDigits(numberOfMonth));
 
     display.setTextSize(1);
     display.setCursor(100,0);
@@ -26,14 +36,12 @@ void dateScreen() {
 
     display.setTextSize(2);
     display.setCursor(0,34);
-    display.print("Saturday");
-    //display.print(dayName(currentDayOfWeek));
+    display.print(dayName(currentDayOfWeek));
 
 
     display.display();
     needsRefresh = false;
-  } 
-  else {
+  } else {
     return;
   }
 }
@@ -49,4 +57,35 @@ const char* dayName(DayOfWeek day) {
     case DayOfWeek::SUNDAY: return "Sunday";
     default: return "?";
   }
+}
+
+const int daysInMonth[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+bool isLeapYear(int year){
+  if ((year % 4 == 0  && year % 100 != 0) || (year % 400 == 0)) {
+   return true;
+  } else {
+   return false;
+  }
+}
+
+int dayOfYear(int day, int month, int year){
+
+  int leap = 0;
+  if (isLeapYear(year) && month > 2){
+    leap = 1;
+  } else {
+    leap = 0;
+  }
+
+  int i;
+  int monthSum = 0;
+  int suma;
+
+  for (i = 0; i < month - 1; ++i){
+    monthSum += daysInMonth[i];
+  }
+
+  suma = day + monthSum + leap;
+  return suma;
 }
