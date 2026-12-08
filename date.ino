@@ -38,9 +38,15 @@ void dateScreen() {
     display.setCursor(0,34);
     display.print(dayName(currentDayOfWeek));
 
-    display.drawRect(0, 52, 128, 8, SSD1306_WHITE);
+    display.drawRect(0, 52, 110, 8, SSD1306_WHITE);
     display.fillRect(1, 53, percentOfYear(dayOfYear(currentDayOfMonth, numberOfMonth, currentYear), daysInYear), 6, SSD1306_WHITE);
-
+    display.setTextSize(1);
+    display.setCursor(113,52);
+    if (map(dayOfYear(currentDayOfMonth, numberOfMonth, currentYear), 0, daysInYear, 0, 100) == 100){
+      display.print(F("NY"));
+    }else{
+    display.print(twoDigits(map(dayOfYear(currentDayOfMonth, numberOfMonth, currentYear), 0, daysInYear, 0, 100)));
+    }
 
     display.display();
     needsRefresh = false;
@@ -94,5 +100,5 @@ int dayOfYear(int day, int month, int year){
 }
 
 int percentOfYear(int days, int total){
-  return(map(days, 0, total, 0, 126));
+  return(map(days, 0, total, 0, 110));
 }
