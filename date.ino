@@ -38,6 +38,9 @@ void dateScreen() {
     display.setCursor(0,34);
     display.print(dayName(currentDayOfWeek));
 
+    display.drawRect(0, 52, 128, 8, SSD1306_WHITE);
+    display.fillRect(1, 53, percentOfYear(dayOfYear(currentDayOfMonth, numberOfMonth, currentYear), daysInYear), 6, SSD1306_WHITE);
+
 
     display.display();
     needsRefresh = false;
@@ -88,4 +91,8 @@ int dayOfYear(int day, int month, int year){
 
   suma = day + monthSum + leap;
   return suma;
+}
+
+int percentOfYear(int days, int total){
+  return(map(days, 0, total, 0, 126));
 }
