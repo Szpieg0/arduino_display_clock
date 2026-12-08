@@ -17,6 +17,9 @@
 
 #define LATITUDE "52.2297" //Here you can add your coordinates for Open-Meteo
 #define LONGITUDE "21.0122"
+#define CITY_NAME "Warsaw"
+
+#define WIRE Wire1. //Wire1 for QWIIC and Wire for normal I2C connection with temp sensor
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
@@ -79,9 +82,14 @@ unsigned long lastSync = 0;
 time_t syncEpoch = 0;
 unsigned long syncMillis = 0;
 bool timeSynced = false;
+
 const unsigned long SYNC_INTERVAL = 1800000UL;   // 30 min
 const unsigned long RETRY_INTERVAL = 5500UL;    // 5,5s
+
 const unsigned long tempInterval = 1000;  //1 second
+
+const unsigned long WEATHER_INTERVAL = 900000UL;   // 15 minutes
+const unsigned long WEATHER_RETRY    = 60000UL;    // 1 min after error
 
 const int screens = 6; // number of screens - 1
 int screenState = 0;
@@ -94,7 +102,7 @@ float liveHumi;
 
 void setup(){
   Serial.begin(115200);
-  Wire1.begin();
+  WIRE.begin();
   pinMode(buttonPin, INPUT);
   pinMode(LED_BUILTIN, OUTPUT);
 
@@ -118,7 +126,7 @@ void setup(){
   timeClient.begin();
   timeSynced = syncTime();
   lastSync = millis();
-  if (!sht4.begin(&Wire1)) {
+  if (!sht4.begin(&WIRE)) {
     display.clearDisplay();
     display.println(F("SHT40 err."));
     display.display();

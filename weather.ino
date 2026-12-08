@@ -3,7 +3,7 @@ void weatherScreen(){
   display.clearDisplay();
   display.setTextSize(1);
   display.setCursor(0,0);
-  display.print(F("Warsaw"));
+  display.print(F(CITY_NAME));
 
   if(!weatherValid){
     display.setCursor(0, 28);

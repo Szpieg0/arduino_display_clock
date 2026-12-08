@@ -1,6 +1,6 @@
 void tempScreen(){
   display.clearDisplay();
-  if (!sht4.begin(&Wire1)){
+  if (!sht4.begin(&WIRE)){
     display.setCursor(0,17);
     display.setTextSize(4);
     display.print(F("Error"));

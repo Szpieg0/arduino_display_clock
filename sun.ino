@@ -19,7 +19,7 @@ void sunScreen(){
   display.setCursor(0, 0);
   display.print(F("Sunrise and sunset"));
   display.setCursor(0,8);
-  display.print(F("Warsaw"));
+  display.print(F(CITY_NAME));
 
   display.setTextSize(2);
 

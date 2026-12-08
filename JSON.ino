@@ -7,30 +7,27 @@ const char WEATHER_PATH[] =
   "&daily=sunrise,sunset,uv_index_max,rain_sum,showers_sum,snowfall_sum"
   "&forecast_days=1&forecast_hours=6&timezone=auto";
 
-const unsigned long WEATHER_INTERVAL = 900000UL;   // 15 minutes
-const unsigned long WEATHER_RETRY    = 60000UL;    // 1 min after error
-
-float weatherTemp = 0;    //Temp in celcius now
-float weatherWind = 0;    // Wind Now in km/h
-int   weatherCode = 0;    //WMO Code
-int   rainChance   = 0;   // %
-float hourPrecip   = 0;   // mm (rain + showers + snow)
-float hourRain     = 0;   // mm
-float hourShowers  = 0;   // mm
-float hourSnowfall = 0;   // cm
-float snowDepth    = 0;   // cm API give in meters
-float pressure     = 0;   // hPa
-float uvMax        = 0;   //in UV Scale
-float rainSum      = 0;   // mm, daily
-float showersSum   = 0;   // mm, daily
-float snowfallSum  = 0;   // cm, daily
-float hourlyTemp[6];
-int   hourlyHour[6];
-String sunriseStr = "--:--";     // sunrise
-String sunsetStr  = "--:--";     // sunset
-bool weatherValid = false;
-bool weatherOk = false;   //last check of API
-unsigned long lastWeatherTry = 0;
+  float weatherTemp = 0;    //Temp in celcius now
+  float weatherWind = 0;    // Wind Now in km/h
+  int   weatherCode = 0;    //WMO Code
+  int   rainChance   = 0;   // %
+  float hourPrecip   = 0;   // mm (rain + showers + snow)
+  float hourRain     = 0;   // mm
+  float hourShowers  = 0;   // mm
+  float hourSnowfall = 0;   // cm
+  float snowDepth    = 0;   // cm API give in meters
+  float pressure     = 0;   // hPa
+  float uvMax        = 0;   //in UV Scale
+  float rainSum      = 0;   // mm, daily
+  float showersSum   = 0;   // mm, daily
+  float snowfallSum  = 0;   // cm, daily
+  float hourlyTemp[6];
+  int   hourlyHour[6];
+  String sunriseStr = "--:--";     // sunrise
+  String sunsetStr  = "--:--";     // sunset
+  bool weatherValid = false;
+  bool weatherOk = false;   //last check of API
+  unsigned long lastWeatherTry = 0;
 
 bool fetchWeather() {
   display.fillCircle(0, 61, 3, SSD1306_WHITE);
