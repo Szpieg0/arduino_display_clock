@@ -81,10 +81,13 @@ bool isSummerTime(int y, int m, int d, int h) {   // All in UTC
   int lastSun = 31 - (5 * y / 4 + 1) % 7;          // October
   return d < lastSun || (d == lastSun && h < 1);
 }
+int winterTime = 3600 * timeZone;
+int summerTime = winterTime + 3600;
+
 RTCTime getLocalTime() {
   RTCTime utc(utcNow());
   bool summer = isSummerTime(utc.getYear(), Month2int(utc.getMonth()), utc.getDayOfMonth(), utc.getHour());
-  time_t local = utc.getUnixTime() + (summer ? 7200 : 3600);
+  time_t local = utc.getUnixTime() + (summer ? summerTime : winterTime);
   return RTCTime(local);
 }
 

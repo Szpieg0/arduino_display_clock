@@ -5,7 +5,7 @@ const char WEATHER_PATH[] =
   "&current=temperature_2m,wind_speed_10m,weather_code"
   "&hourly=temperature_2m,precipitation_probability,precipitation,rain,showers,snowfall,snow_depth,pressure_msl"
   "&daily=sunrise,sunset,uv_index_max,rain_sum,showers_sum,snowfall_sum"
-  "&forecast_days=1&forecast_hours=6&timezone=Europe%2FWarsaw";
+  "&forecast_days=1&forecast_hours=6&timezone=auto";
 
 const unsigned long WEATHER_INTERVAL = 900000UL;   // 15 minutes
 const unsigned long WEATHER_RETRY    = 60000UL;    // 1 min after error

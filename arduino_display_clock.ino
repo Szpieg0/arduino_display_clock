@@ -68,6 +68,7 @@ bool lastButtonState = false;
 
 bool needsRefresh = true;
 
+const int timeZone = 1; // Here you can set your time zone eg. +1
 //variables for time sync
 int lastSecond = -1;
 unsigned long lastTempReading = 0;
