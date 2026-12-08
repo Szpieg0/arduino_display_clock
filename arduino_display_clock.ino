@@ -15,6 +15,9 @@
 #include <ArduinoJson.h>
 #include "secrets.h"
 
+#define LATITUDE "52.2297" //Here you can add your coordinates for Open-Meteo
+#define LONGITUDE "21.0122"
+
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 #define OLED_RESET -1

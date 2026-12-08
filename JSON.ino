@@ -1,7 +1,7 @@
 const char WEATHER_HOST[] = "api.open-meteo.com";
 const int  WEATHER_PORT   = 443;
 const char WEATHER_PATH[] =
-  "/v1/forecast?latitude=52.2297&longitude=21.0122"
+  "/v1/forecast?latitude=" LATITUDE "&longitude=" LONGITUDE
   "&current=temperature_2m,wind_speed_10m,weather_code"
   "&hourly=temperature_2m,precipitation_probability,precipitation,rain,showers,snowfall,snow_depth,pressure_msl"
   "&daily=sunrise,sunset,uv_index_max,rain_sum,showers_sum,snowfall_sum"
