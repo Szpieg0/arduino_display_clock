@@ -3,6 +3,8 @@
 > Poradnik powstał 11 grudnia 2026 r. na podstawie Twoich repozytoriów na GitHubie, Twoich odpowiedzi (technik mechatronik, 3–6 h nauki tygodniowo, interesują Cię serwery, bazy danych i backend, a później Xcode), podstawy programowej technikum i aktualnych programów Hack Club.
 >
 > Listy programów i ofert szybko się zmieniają. Rzeczy z datą sprawdzaj u źródła.
+>
+> Dwa kolejne poradniki: [czego uczą się klasy programistów i informatyków](PLAN_PROGRAMISTA_INFORMATYK.md) oraz [serwery, sieci, dyski i szyfrowanie](INFORMATYKA_W_PRAKTYCE.md).
 
 ## Spis treści
 
@@ -299,6 +301,7 @@ Po tym etapie:
 - adres IP, maska, brama, DHCP, DNS, NAT, porty, TCP i UDP, HTTP i HTTPS (TLS, certyfikaty),
 - NTP znasz już z zegara. Teraz zobacz, co dzieje się pod spodem.
 - Źródła: kurs Networking Basics w [Cisco Networking Academy](https://www.netacad.com/) (za darmo) i [dokumentacja HTTP w MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP).
+- Więcej teorii i ćwiczeń: [rozdział o sieciach w INFORMATYKA_W_PRAKTYCE.md](INFORMATYKA_W_PRAKTYCE.md#4-sieci-komputerowe).
 
 **3c. Docker na serwerze OMV**
 
@@ -542,7 +545,8 @@ Bardziej ciągnie Cię informatyka, więc zobacz, czego uczą się te klasy. Ich
 Jak to się ma do Twojego planu:
 
 - Etapy 1–3 pokrywają dużą część INF.03 (bazy danych, SQL, backend) i INF.04 (programowanie obiektowe, testy). Brakuje głównie frontendu (HTML, CSS, JavaScript) i PHP, a JavaScript już trochę znasz.
-- Linux i sieci z etapu 3 to kawałek INF.02.
+- Linux i sieci z etapu 3 to kawałek INF.02. Sieci, serwery, dyski i szyfrowanie opisuje dokładniej [INFORMATYKA_W_PRAKTYCE.md](INFORMATYKA_W_PRAKTYCE.md).
+- Rozkład przedmiotów tych klas i plan, jak przerobić je samemu, jest w [PLAN_PROGRAMISTA_INFORMATYK.md](PLAN_PROGRAMISTA_INFORMATYK.md).
 - Darmowe ćwiczenia „jak na egzaminie" znajdziesz w [informatorze OKE dla technika programisty](https://www.oke.waw.pl/wp-content/uploads/OKE_WARSZAWA/EE/EE_Zawodowy/Informatory/2024/technik_programista.pdf). Są tam przykładowe zadania, zwłaszcza z SQL (INF.03) i z klas (INF.04). Oficjalna [podstawa programowa technika programisty](https://infozawodowe.men.gov.pl/image/professionCoreCurriculum/technik-programista_af1ea003d605edef1102875ad6c41b7f.pdf) zawiera pełną listę wymagań.
 - Jeśli kiedyś zechcesz mieć „papier" z IT: kwalifikacyjne kursy zawodowe (KKZ) z INF.03 i INF.04 są dla osób dorosłych, a w szkołach publicznych zwykle są bezpłatne.
 - Jeśli myślisz o studiach informatycznych, rozważ maturę rozszerzoną z informatyki (można ją pisać m.in. w Pythonie i C++). Ten plan dobrze do niej przygotowuje, a zadania algorytmiczne dorobisz na Szkopule.
