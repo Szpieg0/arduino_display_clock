@@ -95,7 +95,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 7. Ustaw adres swojego wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
 8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`. Domyślnie są ustawione 4 serwery powiązane z Polską.
 9. W głównym pliku projektu na górze ustaw swoje współrzędne domowe czyli w linijkach `18` i `19` oraz w linijce `20` ustaw nazwę miasta.
-10. Swoją strefę czasową możesz ustawić w linijce `77` głównego pliku. Domyślnie jest to 1 i jest ona automatycznie zmieniana w zależności od tego czy jest czas letni czy zimowy.
+10. Swoją strefę czasową możesz ustawić w linijce `77` głównego pliku. Domyślnie jest to 1 i jest ona automatycznie zmieniana w zależności od tego czy jest czas letni czy zimowy. Kod nie obsługuje czasu z połową godziny strefy czasowej lub kwadransem. W razie potrzeby istnieje możliwość zmiany funkcji `isSummerTime` w pliku `clock.ino` aby dopasować ją do własnej strefy czasowej.
 11. Jeśli nie chcesz lub nie masz wejścia QWIIC to możesz w linijce `22` w głównym pliku zmienić Wire1 na Wire i podłączyć czujnik SHT40 przez magistralę I2C na płytce.
 
 #### *Mam nadzieję, że podłączenie własnych podzespołów i uruchomienie programu nie sprawią problemów. Aby ułatwić i przyspieszyć konfigurację, przygotowałem zestaw dyrektyw #define. Wystarczy zmienić odpowiednie wartości, a program dostosuje się do użytych danych — bez konieczności wprowadzania zmian w wielu miejscach kodu.*
@@ -142,3 +142,6 @@ Myślę, że większość wyświetlaczy OLED 128 × 64 px 1,1 Inchbędzie pasowa
 ## Dane
 Weather data is provided by **Open-Meteo API**. For more information, visit [Open-Meteo](https://open-meteo.com/).
 
+### Projekt również powstał w ramach programu Phantom na Hack Club. Więcej informacji o projekcie Phantom znajdziesz na stronie [Hack Club](https://hackclub.com).
+<img src="https://assets.hackclub.com/flag-standalone.svg
+" alt="Zdjęcie modelu 3D" width="500">
