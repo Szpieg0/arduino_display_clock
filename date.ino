@@ -6,14 +6,22 @@ void dateScreen() {
     lastDayCheckTime = millis();
     if (liveDay != systemDay){
       needsRefresh = true;
-
     }
-
   }
-  
-  
-  if (needsRefresh == true){
 
+  if (needsRefresh == true){
+    if (syncEpoch == 0) {
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setCursor(0,0);
+    display.print(F("Not synced..."));
+    display.setTextSize(4);
+    display.setCursor(0, 15);
+    display.print(F("--:--"));
+    display.display();
+    needsRefresh = true;
+    return;
+    }
     RTCTime currentTime = getLocalTime();  //localTime is in clock.ino
     int currentDayOfMonth = currentTime.getDayOfMonth();
     int currentYear = currentTime.getYear();
