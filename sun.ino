@@ -14,24 +14,33 @@ const unsigned char moonIcon[] PROGMEM = {
 
 void sunScreen(){
   if (needsRefresh == true){
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setCursor(0, 0);
-  display.print(F("Sunrise and sunset"));
-  display.setCursor(0,8);
-  display.print(F(CITY_NAME));
+    if (jsonError == false){
+      display.clearDisplay();
+      display.setTextSize(1);
+      display.setCursor(0, 0);
+      display.print(F("Sunrise and sunset"));
+      display.setCursor(0,8);
+      display.print(F(CITY_NAME));
 
-  display.setTextSize(2);
+      display.setTextSize(2);
 
-  display.drawBitmap(0, 20, sunIcon, 16, 16, SSD1306_WHITE);
-  display.setCursor(24, 20);
-  display.print(sunriseStr);
+      display.drawBitmap(0, 20, sunIcon, 16, 16, SSD1306_WHITE);
+      display.setCursor(24, 20);
+      display.print(sunriseStr);
 
-  display.drawBitmap(0, 44, moonIcon, 16, 16, SSD1306_WHITE);
-  display.setCursor(24, 44);
-  display.print(sunsetStr);
-  display.display();
-  needsRefresh = false;
+      display.drawBitmap(0, 44, moonIcon, 16, 16, SSD1306_WHITE);
+      display.setCursor(24, 44);
+      display.print(sunsetStr);
+      display.display();
+      needsRefresh = false;
+    }else{
+      display.clearDisplay();
+      display.setTextSize(2);
+      display.setCursor(0,0);
+      display.print(F("JSON ERROR"));
+      display.display();
+      needsRefresh = false;
+    }
   } else {
   return;
   }

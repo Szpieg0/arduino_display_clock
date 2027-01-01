@@ -39,6 +39,7 @@ void maintainTime() {                // true            false
 
   if (WiFi.status() != WL_CONNECTED) {
     if (!connectToWiFi(5000)) {
+      needsRefresh = true;
       return;
     }
   }

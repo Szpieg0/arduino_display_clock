@@ -19,7 +19,7 @@
 #define LONGITUDE "21.0122"
 #define CITY_NAME "Warsaw"
 
-#define WIRE Wire1. //Wire1 for QWIIC and Wire for normal I2C connection with temp sensor
+#define WIRE Wire1 //Wire1 for QWIIC and Wire for normal I2C connection with temp sensor
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
@@ -76,6 +76,10 @@ bool needsRefresh = true;
 int systemDay;
 unsigned long lastDayCheckTime;
 
+bool jsonError = false;
+bool shtErr = false;
+unsigned long lastTempReadingErr;
+
 const int timeZone = 1; // Here you can set your time zone eg. +1
 //variables for time sync
 int lastSecond = -1;
@@ -129,16 +133,18 @@ void setup(){
   timeSynced = syncTime();
   lastSync = millis();
   if (!sht4.begin(&WIRE)) {
+    shtErr = true;
     display.clearDisplay();
     display.println(F("SHT40 err."));
     display.display();
     delay(4000);
-  }
-  sht4.setPrecision(SHT4X_MED_PRECISION);
-  sensors_event_t humidity, temp;
-  sht4.getEvent(&humidity, &temp);
-  liveTemp = temp.temperature;
-  liveHumi = humidity.relative_humidity;
+  }else{
+    sht4.setPrecision(SHT4X_MED_PRECISION);
+    sensors_event_t humidity, temp;
+    sht4.getEvent(&humidity, &temp);
+    liveTemp = temp.temperature;
+    liveHumi = humidity.relative_humidity;
+    }
   clockScreen();
 }
 
@@ -169,12 +175,9 @@ void loop() {
     case 1: {
       if (millis() - lastTempReading >= tempInterval) {
         lastTempReading = millis();
-        sensors_event_t humidity, temp;
-        sht4.getEvent(&humidity, &temp);
-        liveTemp = temp.temperature;
-        liveHumi = humidity.relative_humidity;
+        updateSht();
         tempScreen();
-        }
+      }
         break;
       }
     case 2: {

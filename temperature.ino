@@ -1,6 +1,6 @@
 void tempScreen(){
   display.clearDisplay();
-  if (!sht4.begin(&WIRE)){
+  if (shtErr == true){
     display.setCursor(0,17);
     display.setTextSize(4);
     display.print(F("Error"));
@@ -20,4 +20,26 @@ void tempScreen(){
   }
 
   display.display();
+}
+
+void updateSht() {
+  if (shtErr) {
+    if (millis() - lastTempReadingErr < 3000UL) {
+      return;
+    }
+    lastTempReadingErr = millis();
+    if (!sht4.begin(&WIRE)) {
+      return;
+    }
+    sht4.setPrecision(SHT4X_MED_PRECISION);
+    shtErr = false;
+  }
+  sensors_event_t humidity, temp;
+  if (!sht4.getEvent(&humidity, &temp)) {
+    shtErr = true;
+    lastTempReadingErr = millis();
+    return;
+  }
+  liveTemp = temp.temperature;
+  liveHumi = humidity.relative_humidity;
 }

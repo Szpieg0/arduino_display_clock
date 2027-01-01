@@ -36,6 +36,7 @@ bool fetchWeather() {
   WiFiSSLClient client;
   client.setTimeout(5000);
   if (!client.connect(WEATHER_HOST, WEATHER_PORT)) {
+    jsonError = true;
     return false;
   }
 
@@ -45,13 +46,14 @@ bool fetchWeather() {
   client.print(WEATHER_HOST);
   client.print(F("\r\nConnection: close\r\n\r\n"));
 
-  if (!client.find("\r\n\r\n")) { client.stop(); return false; }   // skip headers
+  if (!client.find("\r\n\r\n")) { client.stop(); jsonError = true; return false; }   // skip headers
 
   JsonDocument doc;
   DeserializationError err = deserializeJson(doc, client);
   client.stop();
   if (err) {
     Serial.print(F("Weather: JSON error: "));
+    jsonError = true;
     Serial.println(err.c_str());
     return false;
   }
@@ -61,7 +63,7 @@ bool fetchWeather() {
   JsonObject day = doc["daily"];
   const char* sr = doc["daily"]["sunrise"][0];     // "2026-11-23T07:19"
   const char* ss = doc["daily"]["sunset"][0];
-  if (cur.isNull() || hr.isNull() || !sr || !ss) return false;
+  if (cur.isNull() || hr.isNull() || !sr || !ss){jsonError = true; return false;}
 
   weatherTemp = cur["temperature_2m"];
   weatherWind = cur["wind_speed_10m"];             // km/h
@@ -86,6 +88,7 @@ bool fetchWeather() {
   const char* t = hr["time"][i];
   hourlyHour[i] = t ? atoi(t + 11) : 0;
 }
+  jsonError = false;
   return true;
 }
 
@@ -94,8 +97,10 @@ void maintainWeather() {
   unsigned long interval = weatherOk ? WEATHER_INTERVAL : WEATHER_RETRY;
   if (lastWeatherTry != 0 && millis() - lastWeatherTry < interval) return;
   lastWeatherTry = millis();
-  if (WiFi.status() != WL_CONNECTED) { weatherOk = false; return; }
-  weatherOk = fetchWeather();
+  if (WiFi.status() != WL_CONNECTED) { weatherOk = false; needsRefresh = true; jsonError = true; return; }
+  bool success = WiFi.status() == WL_CONNECTED && fetchWeather();
+  weatherOk = success;
+  jsonError = !success;
   needsRefresh = true;
 }
 
