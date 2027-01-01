@@ -15,9 +15,10 @@ Urządzenie po uruchomieniu łączy się z siecią Wi-Fi, pobiera aktualny czas 
 Projekt zawiera również:
 - odczyt temperatury i wilgotności z czujnika Adafruit SHT40 który jest podłączony do Arduino przez port QWIIC,
 - aktualną temperaturę, prędkość wiatru i kod pogody WMO pobierane z API Open-Meteo co 15 minut,
+- datę, rok i procent dni roku który już minął oraz dzień tygodnia, 
 - informacje o opadach deszczu i śniegu oraz ciśnieniu atmosferycznym,
 - godzinę wschodu i zachodu słońca dla podanej lokalizacji,
-- wykres temperatury dla sześciu następnyvh godzin.
+- wykres temperatury dla sześciu następnych godzin.
 
 Przy zmianach połączenia, niepoprawnych danych lub niedostępności API ekran powinien wyświetlić komunikat „No data!”.
 
@@ -25,13 +26,14 @@ Przy zmianach połączenia, niepoprawnych danych lub niedostępności API ekran 
 Podczas przygotowywania projektu kierowałem się zasadą, że AI ma być używane jako mój pomocnik, a nie jako coś, co napisze cały kod za mnie.
 Myślę, że udało mi się to osiągnąć, gdyż wszystkie pliki starałem się napisać samodzielnie a w nielicznych przypadkach posiłkowałem się pomocą od Claude w budowaniu skomplikownych funkcji takich jak parser JSON czy rozpoznanie czasu letniego lub zimowego.
 Nawet jeśli niektórych elementów kodu nie pisałem sam to czytałem je uważnie i starałem się zrozumieć jak działają abym miał wiedzę jak działa mój własny projekt 😁
-Również zaprzeczyć nie mogę że sporo rozmawiałem z Gemini i Claude na temat działania niektórych bibliotek aby też wiedzieć jak co działa na przyszłość. Łącznie przez 13 godzin tworzenia projektu przypomniałem sobie sporo wiedzy z zakresu C++ i Arduino, a także nauczyłem się wielu nowych rzeczy.
+Również zaprzeczyć nie mogę że sporo rozmawiałem z Gemini i Claude na temat działania niektórych bibliotek aby też wiedzieć jak co działa na przyszłość. Łącznie przez wiele godzin tworzenia projektu przypomniałem sobie sporo wiedzy z zakresu C++ i Arduino, a także nauczyłem się wielu nowych rzeczy.
 
 ## Ekrany projektu
 | Ekran | Zdjęcie |
 | --- | --- |
 | Godzina, minuta, sekunda oraz liczba sekund, które upłynęły od początku dnia. | <img src="Images/Screen1.jpeg" alt="Ekran zegara" width="300"> |
 | Aktualna temperatura i wilgotność powietrza w procentach pobrana z czujnika Adafruit SHT40. | <img src="Images/Screen2.jpeg" alt="Ekran czujnika SHT40" width="300"> |
+| Dzień tygodnia, dzień i miesiąc, rok, procent dni roku które minęły, prosty wykres pokazujący procent dni roku. | <img src="Images/Screen7.jpeg" alt="Ekran z datą, dniem tygodnia itp." width="300"> |
 | Aktualna temperatura pobrana z API Open-Meteo dla podanej lokalizacji, kod pogody WMO oraz prędkość wiatru. | <img src="Images/Screen3.jpeg" alt="Ekran pogody" width="300"> |
 | Statystyki dotyczące deszczu, opadów śniegu, ciśnienia itp. | <img src="Images/Screen4.jpeg" alt="Ekran opadów" width="300"> |
 | Godzina wschodu i zachodu słońca dla podanej lokalizacji. | <img src="Images/Screen5.jpeg" alt="Ekran wschodu i zachodu słońca" width="300"> |
@@ -70,7 +72,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 
 1. Arduino uruchamia wyświetlacz i pokazuje komunikat `Connecting`.
 2. Płytka łączy się z siecią Wi-Fi zdefiniowaną w pliku `secrets.h`.
-3. Czas jest pobierany z serwera NTP i przeliczany na czas lokalny dla Polski.
+3. Czas jest pobierany z serwera NTP i przeliczany na czas lokalny dla wybranej strefy czasowej.
 4. Pętla `loop()` obsługuje przełączanie ekranów i aktualizuje dane.
 5. Czujnik SHT40 jest odczytywany co sekundę.
 6. Dane pogodowe z Open-Meteo są pobierane co 15 minut przez JSON bez klucza API.
@@ -90,11 +92,13 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 4. Podłącz wyświetlacz OLED przez magistralę I2C zgodnie z oznaczeniami SDA i SCL.
 5. Podłącz czujnik SHT40 przez port QWIIC.
 6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT`. Więcej informacji o układzie z rezystorem zewnętrznym znajdziesz na stronie [The Robotics Backend - „Using an external resistor instead of Arduino INPUT_PULLUP”](https://roboticsbackend.com/arduino-input_pullup-pinmode/).
-7. Ustaw adres wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
-8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`. Domyślnie są ustawione 4 serwery.
-9. W `clock.ino` w funkcji isSummerTime ustaw odpowienie wartości tak, aby pasowały do twojej strefy czasowej. Domyślnie jest on ustawiony dla czasu polskiego.
-10. W `JSON.ino` ustaw współrzędne swojej lokalizacji w zmiennej `WEATHER_PATH`.
-11. Zmień nazwę miasta na ekranach pogody i wschodu oraz zachodu słońca, jeśli lokalizacja nie jest Warszawą.
+7. Ustaw adres swojego wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
+8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`. Domyślnie są ustawione 4 serwery powiązane z Polską.
+9. w głównym pliku projektu na górze ustaw swoje współrzędne domowe czyli w linijkach 18 i 19 oraz w linijce 20 ustaw nazwę miasta.
+10. Swoją strefę czasową możesz ustawić w linijce 77 głównego pliku. Domyślnie jest to 1 i jest ona automatycznie zmieniana w zależności od tego czy jest czas letni czy zimowy.
+11. Jeślni nie chcesz lub nie masz wejścia QWIIC to możesz w linijce 22 w głównym pliku zmienić Wire1 na Wire i podłączyć czujnik SHT40 przez magistralę I2C na płytce.
+
+#### *Mam nadzieję, że podłączenie własnych podzespołów i uruchomienie programu nie sprawią problemów. Aby ułatwić i przyspieszyć konfigurację, przygotowałem zestaw dyrektyw #define. Wystarczy zmienić odpowiednie wartości, a program dostosuje się do użytych danych — bez konieczności wprowadzania zmian w wielu miejscach kodu.*
 
 ## Uwagi dotyczące uruchomienia projektu
 - Mój kod korzysta z biblioteki `ArduinoJson` w wersji 6.21.1, która jest kompatybilna z Arduino IDE 2.3.0 i nowszymi.
@@ -107,6 +111,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 | --- | --- |
 | `arduino_display_clock.ino` | Konfiguracja, setup, obsługa przycisku i główna pętla |
 | `clock.ino` | Synchronizacja czasu i ekran zegara |
+| `date.ino` | Kalendarz i dane dotyczące daty |
 | `temperature.ino` | Ekran temperatury i wilgotności |
 | `JSON.ino` | Pobieranie i parsowanie danych z Open-Meteo |
 | `weather.ino` | Aktualna pogoda i opis kodu WMO |
