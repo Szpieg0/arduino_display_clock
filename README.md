@@ -76,7 +76,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 4. Pętla `loop()` obsługuje przełączanie ekranów i aktualizuje dane.
 5. Czujnik SHT40 jest odczytywany co sekundę.
 6. Dane pogodowe z Open-Meteo są pobierane co 15 minut przez JSON bez klucza API.
-7. Przycisk przełącza między sześcioma ekranami.
+7. Przycisk przełącza między siedmioma ekranami.
 
 ## Uruchomienie projektu
 
@@ -94,9 +94,9 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 6. Podłącz przycisk do pinu `2`. Przy obecnym układzie wejścia przycisku w kodzie użyty jest tryb `INPUT`. Więcej informacji o układzie z rezystorem zewnętrznym znajdziesz na stronie [The Robotics Backend - „Using an external resistor instead of Arduino INPUT_PULLUP”](https://roboticsbackend.com/arduino-input_pullup-pinmode/).
 7. Ustaw adres swojego wyświetlacza w `SCREEN_ADDRESS`. Domyślnie jest to `0x3C`.
 8. W razie potrzeby zmień serwer NTP w zmiennej `timeClient`. Domyślnie są ustawione 4 serwery powiązane z Polską.
-9. w głównym pliku projektu na górze ustaw swoje współrzędne domowe czyli w linijkach 18 i 19 oraz w linijce 20 ustaw nazwę miasta.
-10. Swoją strefę czasową możesz ustawić w linijce 77 głównego pliku. Domyślnie jest to 1 i jest ona automatycznie zmieniana w zależności od tego czy jest czas letni czy zimowy.
-11. Jeślni nie chcesz lub nie masz wejścia QWIIC to możesz w linijce 22 w głównym pliku zmienić Wire1 na Wire i podłączyć czujnik SHT40 przez magistralę I2C na płytce.
+9. W głównym pliku projektu na górze ustaw swoje współrzędne domowe czyli w linijkach `18` i `19` oraz w linijce `20` ustaw nazwę miasta.
+10. Swoją strefę czasową możesz ustawić w linijce `77` głównego pliku. Domyślnie jest to 1 i jest ona automatycznie zmieniana w zależności od tego czy jest czas letni czy zimowy.
+11. Jeśli nie chcesz lub nie masz wejścia QWIIC to możesz w linijce `22` w głównym pliku zmienić Wire1 na Wire i podłączyć czujnik SHT40 przez magistralę I2C na płytce.
 
 #### *Mam nadzieję, że podłączenie własnych podzespołów i uruchomienie programu nie sprawią problemów. Aby ułatwić i przyspieszyć konfigurację, przygotowałem zestaw dyrektyw #define. Wystarczy zmienić odpowiednie wartości, a program dostosuje się do użytych danych — bez konieczności wprowadzania zmian w wielu miejscach kodu.*
 
