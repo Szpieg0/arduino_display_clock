@@ -74,7 +74,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 2. Płytka łączy się z siecią Wi-Fi zdefiniowaną w pliku `secrets.h`.
 3. Czas jest pobierany z serwera NTP i przeliczany na czas lokalny dla wybranej strefy czasowej.
 4. Pętla `loop()` obsługuje przełączanie ekranów i aktualizuje dane.
-5. Czujnik SHT40 jest odczytywany co sekundę.
+5. Czujnik SHT40 jest odczytywany co sekundę, gdy jest dostępny.
 6. Dane pogodowe z Open-Meteo są pobierane co 15 minut przez JSON bez klucza API.
 7. Przycisk przełącza między siedmioma ekranami.
 
@@ -101,7 +101,7 @@ Każdy ekran ma własny układ graficzny i znajduje się we własnym pliku `.ino
 #### *Mam nadzieję, że podłączenie własnych podzespołów i uruchomienie programu nie sprawią problemów. Aby ułatwić i przyspieszyć konfigurację, przygotowałem zestaw dyrektyw #define. Wystarczy zmienić odpowiednie wartości, a program dostosuje się do użytych danych — bez konieczności wprowadzania zmian w wielu miejscach kodu.*
 
 ## Uwagi dotyczące uruchomienia projektu
-- Mój kod korzysta z biblioteki `ArduinoJson` w wersji 6.21.1, która jest kompatybilna z Arduino IDE 2.3.0 i nowszymi.
+- Kod używa `JsonDocument` z biblioteki `ArduinoJson` 7.x. Zainstaluj wersję 7.x; wersja Arduino IDE nie określa wersji biblioteki.
 - Zachęcam do ustawienia serwera NTP który znajduje się najbliżej twojej lokalizacji, aby uzyskać dokładniejszy czas.
 - Jeśli nie masz kabla QUWIIC to oczywiście możesz lekko zmienić kod i podłączyć czujnik SHT40 przez magistralę I2C.
 

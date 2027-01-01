@@ -76,7 +76,7 @@ Each screen has its own graphical layout and is contained in a separate `.ino` f
 2. The board connects to the Wi-Fi network defined in `secrets.h`.
 3. The time is retrieved from an NTP server and converted to the local time for the selected time zone.
 4. The `loop()` function handles screen switching and data updates.
-5. The SHT40 sensor is read every second.
+5. The SHT40 sensor is read every second when it is available.
 6. Weather data from Open-Meteo is retrieved every 15 minutes through JSON without an API key.
 7. The button switches between seven screens.
 
@@ -104,7 +104,7 @@ Each screen has its own graphical layout and is contained in a separate `.ino` f
 
 ## Project startup notes
 
-- The code uses `ArduinoJson` version 6.21.1, which is compatible with Arduino IDE 2.3.0 and newer.
+- The code uses `JsonDocument` from `ArduinoJson` 7.x. Install a 7.x release; the Arduino IDE version does not determine the library version.
 - It is recommended to set an NTP server located close to your location to obtain a more accurate time.
 - If you do not have a QWIIC cable, you can of course modify the code slightly and connect the SHT40 sensor through the I2C bus.
 
