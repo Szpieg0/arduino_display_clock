@@ -73,6 +73,8 @@ const int buttonPin = 2;
 bool lastButtonState = false;
 
 bool needsRefresh = true;
+int systemDay;
+unsigned long lastDayCheckTime;
 
 const int timeZone = 1; // Here you can set your time zone eg. +1
 //variables for time sync

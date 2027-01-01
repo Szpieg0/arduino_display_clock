@@ -1,4 +1,17 @@
 void dateScreen() {
+  
+  if (millis() - lastDayCheckTime >= 150000UL){
+    RTCTime currentTime = getLocalTime();
+    int liveDay = currentTime.getDayOfMonth();
+    lastDayCheckTime = millis();
+    if (liveDay != systemDay){
+      needsRefresh = true;
+
+    }
+
+  }
+  
+  
   if (needsRefresh == true){
 
     RTCTime currentTime = getLocalTime();  //localTime is in clock.ino
@@ -6,8 +19,9 @@ void dateScreen() {
     int currentYear = currentTime.getYear();
     Month currentMonth = currentTime.getMonth();  //enum
     DayOfWeek currentDayOfWeek = currentTime.getDayOfWeek();
-
     int numberOfMonth = Month2int(currentTime.getMonth());
+
+    systemDay = currentTime.getDayOfMonth();
 
     int daysInYear = 0;
 
