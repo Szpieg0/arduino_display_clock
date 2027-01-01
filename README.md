@@ -142,6 +142,6 @@ Myślę, że większość wyświetlaczy OLED 128 × 64 px 1,1 Inchbędzie pasowa
 ## Dane
 Weather data is provided by **Open-Meteo API**. For more information, visit [Open-Meteo](https://open-meteo.com/).
 
-### Projekt również powstał w ramach programu Phantom na Hack Club. Więcej informacji o projekcie Phantom znajdziesz na stronie [Hack Club](https://hackclub.com).
+### Projekt również powstał w ramach programu Phantom na Hack Club. Więcej informacji o HC i Phantom'ie znajdziesz na stronie [Hack Club](https://hackclub.com).
 <img src="https://assets.hackclub.com/flag-standalone.svg
 " alt="Zdjęcie modelu 3D" width="500">
